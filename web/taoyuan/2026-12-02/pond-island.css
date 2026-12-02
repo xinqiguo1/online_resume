@@ -1,0 +1,147 @@
+[data-pond-variant="island"].is-pond-home {
+  --shore-text: #fff2dc;
+  --shore-muted: #e6dfcd;
+  --shore-shadow: #102324;
+}
+[data-pond-variant="island"] .pond-home {
+  color: var(--shore-text);
+  background: #18393c;
+}
+[data-pond-variant="island"] .pond-home::before,
+[data-pond-variant="island"] .pond-home::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+[data-pond-variant="island"] .pond-home::before {
+  z-index: -2;
+  background: #18393c url("assets/taoyuan-map.webp") center / cover no-repeat;
+}
+[data-pond-variant="island"][data-island-light="day"] .pond-home::before {
+  background-image: url("assets/island-day.webp");
+}
+[data-pond-variant="island"] .pond-home::after {
+  z-index: 0;
+  background:
+    linear-gradient(180deg,#0a2227b3,transparent 26%),
+    linear-gradient(0deg,#0f2b2ac7,transparent 25%),
+    radial-gradient(ellipse at right 13%,#0b2328c2,transparent 42%);
+}
+[data-pond-variant="island"] #pond-canvas {
+  z-index: -1;
+  touch-action: none;
+}
+[data-pond-variant="island"] :is(.pond-tagline, .pond-intro, .pond-name, .pond-controls) {
+  z-index: 1;
+}
+[data-pond-variant="island"][data-island-light="day"] .pond-home::after {
+  background:
+    linear-gradient(180deg,#1b382e97,transparent 27%),
+    linear-gradient(0deg,#152c28b5,transparent 22%),
+    radial-gradient(ellipse at right 15%,#143b36b2,transparent 45%);
+}
+[data-pond-variant="island"].is-pond-home .pond-mark {
+  color: #f1b8a2;
+}
+[data-pond-variant="island"].is-pond-home .pond-header {
+  justify-content: flex-end;
+}
+[data-pond-variant="island"].is-pond-home .pond-nav:not(.open) a,
+[data-pond-variant="island"].is-pond-home .pond-nav:not(.open) button,
+[data-pond-variant="island"].is-pond-home .pond-nav:not(.open) .theme {
+  color: var(--shore-muted);
+  text-shadow: 0 1px 10px var(--shore-shadow);
+}
+[data-pond-variant="island"].is-pond-home .pond-nav:not(.open) a[aria-current],
+[data-pond-variant="island"].is-pond-home .pond-nav:not(.open) a:hover,
+[data-pond-variant="island"].is-pond-home .pond-nav:not(.open) button:hover {
+  color: #fff3db;
+}
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: 500 .84rem/1 var(--pond-mono);
+  letter-spacing: .04em;
+  cursor: pointer;
+}
+.lang-toggle [data-lang-opt] {
+  opacity: .56;
+  transition: opacity .2s ease, color .2s ease;
+}
+.lang-toggle [data-lang-opt].is-active {
+  opacity: 1;
+  color: #ffe2a7;
+}
+.lang-toggle .lang-sep {
+  opacity: .38;
+  font-size: .78em;
+}
+.pond-inline-link {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-color: #faefda98;
+  text-underline-offset: .22em;
+  cursor: pointer;
+  transition: color .18s ease;
+}
+.pond-inline-link:hover {
+  color: #ffe2a7;
+}
+[data-pond-variant="island"] .pond-island-controls {
+  display: none !important;
+}
+[data-pond-variant="island"] :is(.pond-role, .pond-intro a:hover, .pond-controls button:hover) {
+  color: #ffe2a7;
+}
+[data-pond-variant="island"] .pond-intro a {
+  text-decoration-color: #faefda98;
+}
+[data-pond-variant="island"] :is(.pond-tagline, .pond-intro, .pond-controls) {
+  text-shadow: 0 1px 6px var(--shore-shadow), 0 1px 14px var(--shore-shadow);
+}
+.pond-island-controls button {
+  min-height: 34px;
+  padding-inline: 4px;
+}
+.pond-island-controls button + button::before {
+  content: "";
+  display: inline-block;
+  height: .75em;
+  margin-right: 16px;
+  border-left: 1px solid #e8dbc070;
+}
+[data-pond-variant="island"] .pond-name {
+  color: var(--shore-text);
+  font-size: clamp(4.6rem,min(10vw,17vh),10.5rem);
+  text-shadow: 0 2px 30px #0a2325a1;
+}
+[data-pond-variant="island"] .pond-home :focus-visible {
+  outline-color: #ffdc98;
+}
+@media (max-width: 900px) {
+  [data-pond-variant="island"].is-pond-home .pond-mobile-bar {
+    color: var(--shore-text);
+    background: #122c2ab5;
+  }
+  [data-pond-variant="island"].is-pond-home .mini-mark {
+    color: #f1b8a2;
+  }
+  [data-pond-variant="island"] .pond-home::after,
+  [data-pond-variant="island"][data-island-light="day"] .pond-home::after {
+    background: linear-gradient(180deg,#0b2228c9 0%,#0c252575 28%,transparent 48%,transparent 73%,#0c2526b8 100%);
+  }
+  [data-pond-variant="island"] .pond-name {
+    font-size: min(17vw, 7.5rem);
+  }
+}
