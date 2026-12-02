@@ -3,8 +3,6 @@
 
   const COPY = {
     zh: {
-      docTitle: '郭信琪 · 桃花源',
-      metaDesc: '郭信琪，AI 应用工程师。桃花源交互式个人主页。',
       nav: {
         about: '关于我',
         work: '工作经历',
@@ -124,8 +122,6 @@
       },
     },
     en: {
-      docTitle: 'Xinqi Guo · Taoyuan',
-      metaDesc: 'Xinqi Guo, AI Application Engineer. An interactive Peach Blossom Spring portfolio.',
       nav: {
         about: 'About Me',
         work: 'Work',
@@ -246,9 +242,10 @@
     },
   };
 
-  let currentLang = 'zh';
+  let currentLang = document.documentElement.dataset.defaultLang === 'zh' ? 'zh' : 'en';
   try {
-    if (localStorage.getItem(STORAGE_KEY) === 'en') currentLang = 'en';
+    const savedLang = localStorage.getItem(STORAGE_KEY);
+    if (savedLang === 'zh' || savedLang === 'en') currentLang = savedLang;
   } catch {}
 
   const listeners = new Set();
@@ -257,9 +254,6 @@
     const t = COPY[currentLang];
     document.documentElement.lang = currentLang === 'en' ? 'en' : 'zh-CN';
     document.documentElement.dataset.lang = currentLang;
-    document.title = t.docTitle;
-    const desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute('content', t.metaDesc);
     for (const item of document.querySelectorAll('[data-nav-label]')) {
       item.textContent = t.nav[item.dataset.navLabel];
     }

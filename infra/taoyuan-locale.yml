@@ -1,0 +1,73 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: IP-based first-visit language for the Taoyuan portfolio
+
+# Deploy in us-east-1. On the existing distribution, associate LocaleVersion
+# as an origin-request function and LocaleCachePolicy with /taoyuan/visitor-language.js.
+Resources:
+  LocaleRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: [lambda.amazonaws.com, edgelambda.amazonaws.com]
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - !Sub arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+
+  LocaleFunction:
+    Type: AWS::Lambda::Function
+    Properties:
+      Role: !GetAtt LocaleRole.Arn
+      Runtime: nodejs22.x
+      Handler: index.handler
+      Timeout: 3
+      Code:
+        ZipFile: |
+          exports.handler = async (event) => {
+            const { headers } = event.Records[0].cf.request;
+            const country = headers['cloudfront-viewer-country']?.[0]?.value;
+            const lang = country === 'CN' ? 'zh' : 'en';
+
+            return {
+              status: '200',
+              headers: {
+                'content-type': [{ value: 'application/javascript; charset=utf-8' }],
+                'cache-control': [{ value: 'private, no-store' }],
+              },
+              body: `document.documentElement.dataset.defaultLang = '${lang}';`,
+            };
+          };
+
+  # Publish a new version and update the association when changing the function.
+  LocaleVersion:
+    Type: AWS::Lambda::Version
+    Properties:
+      FunctionName: !Ref LocaleFunction
+
+  LocaleCachePolicy:
+    Type: AWS::CloudFront::CachePolicy
+    Properties:
+      CachePolicyConfig:
+        Name: taoyuan-visitor-language
+        # Cache by country at CloudFront only. Browsers recheck when they visit.
+        MinTTL: 86400
+        DefaultTTL: 86400
+        MaxTTL: 86400
+        ParametersInCacheKeyAndForwardedToOrigin:
+          CookiesConfig:
+            CookieBehavior: none
+          EnableAcceptEncodingGzip: false
+          HeadersConfig:
+            HeaderBehavior: whitelist
+            Headers: [CloudFront-Viewer-Country]
+          QueryStringsConfig:
+            QueryStringBehavior: none
+
+Outputs:
+  LocaleVersion:
+    Value: !Ref LocaleVersion
+  LocaleCachePolicy:
+    Value: !Ref LocaleCachePolicy

@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="light" class="is-pond-home">
+<html lang="en" data-theme="light" class="is-pond-home">
 <head>
   <meta charset="utf-8">
   <base href="/taoyuan/2026-12-02/">
   <link rel="icon" href="/favicon.ico">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="郭信琪，AI 应用工程师。交互鱼池、工程项目与桃花源画廊。">
-  <title>Xinqi Guo · Pond</title>
+  <link rel="canonical" href="https://xinqiguo.net/">
+  <meta name="description" content="Xinqi Guo is an AI application engineer building AI agents, multimodal search for digital assets, and e-commerce automation.">
+  <title>Xinqi Guo | AI Application Engineer</title>
   <script src="pond-island.js"></script>
   <link rel="stylesheet" href="common.css">
   <link rel="stylesheet" href="pond.css">
@@ -21,25 +22,26 @@
   <script defer src="pond-island-work-3d.js"></script>
   <script defer src="pond-island-ambient.js"></script>
   <script defer src="pond-island-stage-puppets.js"></script>
-  <script defer src="pond-island-i18n.js"></script>
+  <script defer src="/taoyuan/visitor-language.js"></script>
+  <script defer src="pond-island-i18n-geo.js"></script>
   <script defer src="pond-island-scenes.js"></script>
 </head>
 <body class="pond-site">
   <header class="pond-header">
     <nav class="pond-nav" id="pond-nav" aria-label="Site navigation">
-      <button class="pond-about-nav" type="button" aria-haspopup="dialog" data-open-island-about>关于我</button>
-      <button class="pond-work-nav" type="button" aria-haspopup="dialog" aria-controls="island-scene" data-open-island-scene="work" data-nav-label="work">工作经历</button>
-      <button class="pond-scene-nav" type="button" aria-haspopup="dialog" aria-controls="island-scene" data-open-island-scene="pavilion" data-nav-label="pavilion">个人项目</button>
-      <button class="pond-scene-nav" type="button" aria-haspopup="dialog" aria-controls="island-scene" data-open-island-scene="stage" data-nav-label="hobby">兴趣爱好</button>
-      <button class="lang-toggle" type="button" data-lang-toggle aria-label="Switch to English"><span data-lang-opt="zh" class="is-active">中</span><span class="lang-sep" aria-hidden="true">/</span><span data-lang-opt="en">EN</span></button>
+      <button class="pond-about-nav" type="button" aria-haspopup="dialog" data-open-island-about>About Me</button>
+      <button class="pond-work-nav" type="button" aria-haspopup="dialog" aria-controls="island-scene" data-open-island-scene="work" data-nav-label="work">Work</button>
+      <button class="pond-scene-nav" type="button" aria-haspopup="dialog" aria-controls="island-scene" data-open-island-scene="pavilion" data-nav-label="pavilion">Side Projects</button>
+      <button class="pond-scene-nav" type="button" aria-haspopup="dialog" aria-controls="island-scene" data-open-island-scene="stage" data-nav-label="hobby">Hobby</button>
+      <button class="lang-toggle" type="button" data-lang-toggle aria-label="切换到中文"><span data-lang-opt="zh">中</span><span class="lang-sep" aria-hidden="true">/</span><span data-lang-opt="en" class="is-active">EN</span></button>
       <button class="theme" type="button" aria-label="切换深色模式">☾</button>
     </nav>
     <div class="pond-mobile-bar">
       <a href="/">Xinqi Guo</a>
       <div class="pond-mobile-actions">
-        <button class="lang-toggle" type="button" data-lang-toggle aria-label="Switch to English"><span data-lang-opt="zh" class="is-active">中</span><span class="lang-sep" aria-hidden="true">/</span><span data-lang-opt="en">EN</span></button>
-        <button class="pond-about-nav" type="button" aria-haspopup="dialog" data-open-island-about>关于我</button>
-        <button class="pond-work-nav" type="button" aria-haspopup="dialog" aria-controls="island-scene" data-open-island-scene="work" data-nav-label="work">工作经历</button>
+        <button class="lang-toggle" type="button" data-lang-toggle aria-label="切换到中文"><span data-lang-opt="zh">中</span><span class="lang-sep" aria-hidden="true">/</span><span data-lang-opt="en" class="is-active">EN</span></button>
+        <button class="pond-about-nav" type="button" aria-haspopup="dialog" data-open-island-about>About Me</button>
+        <button class="pond-work-nav" type="button" aria-haspopup="dialog" aria-controls="island-scene" data-open-island-scene="work" data-nav-label="work">Work</button>
         <button type="button" id="pond-menu" aria-controls="pond-nav" aria-expanded="false">menu</button>
       </div>
     </div>
@@ -55,10 +57,10 @@
         aria-haspopup="dialog" aria-controls="island-scene" data-open-island-scene="pavilion" hidden><span aria-hidden="true">Side Projects</span></button>
       <button id="island-stage-entrance" class="island-scene-entrance" type="button" aria-label="走到右边皮影戏台前，查看 Hobby"
         aria-haspopup="dialog" aria-controls="island-scene" data-open-island-scene="stage" hidden><span aria-hidden="true">Hobby</span></button>
-      <blockquote class="pond-tagline">AI 是工作，<br>但桃源才是生活。<span class="pond-cursor" aria-hidden="true"></span></blockquote>
+      <blockquote class="pond-tagline">AI is my work,<br>but Taoyuan is life.<span class="pond-cursor" aria-hidden="true"></span></blockquote>
       <div class="pond-intro">
-        <p class="pond-role">郭信琪 · AI 应用工程师</p>
-        <p class="pond-intro-body">曾在 <button type="button" class="pond-inline-link" data-work-case="education-agent" aria-haspopup="dialog" aria-controls="island-scene">教育</button>、<button type="button" class="pond-inline-link" data-work-case="creative-tools" aria-haspopup="dialog" aria-controls="island-scene">艺术</button> 与 <button type="button" class="pond-inline-link" data-work-case="commerce" aria-haspopup="dialog" aria-controls="island-scene">电商</button> 领域工作过。</p>
+        <p class="pond-role">Xinqi Guo · AI Application Engineer</p>
+        <p class="pond-intro-body">Previously worked across <button type="button" class="pond-inline-link" data-work-case="education-agent" aria-haspopup="dialog" aria-controls="island-scene">Education</button>, <button type="button" class="pond-inline-link" data-work-case="creative-tools" aria-haspopup="dialog" aria-controls="island-scene">Art</button>, and <button type="button" class="pond-inline-link" data-work-case="commerce" aria-haspopup="dialog" aria-controls="island-scene">E-commerce</button>.</p>
         <p class="pond-contact"><a href="mailto:Xinqiguo101@gmail.com">email</a> / <a href="assets/resume.pdf">résumé</a></p>
       </div>
       <h1 class="pond-name" tabindex="-1">Xinqi Guo</h1>
