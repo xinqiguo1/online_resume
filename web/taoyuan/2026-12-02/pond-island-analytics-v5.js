@@ -1,11 +1,4 @@
 (() => {
-  const privacy = document.querySelector('#pond-privacy');
-  const localizePrivacy = () => {
-    privacy.textContent = window.islandI18n?.lang === 'zh' ? '隐私说明' : 'Privacy';
-  };
-  localizePrivacy();
-  window.islandI18n?.onChange(localizePrivacy);
-
   const measurementId = document.currentScript.dataset.measurementId;
   if (!/^G-[A-Z0-9]{8,}$/.test(measurementId || '') || navigator.globalPrivacyControl) return;
   try {
